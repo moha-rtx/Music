@@ -1,0 +1,19 @@
+TUNES para ANDROID (proyecto para generar el APK)
+
+OJO: un APK solo se instala en Android. En iPhone no funciona: usa la carpeta tunes-web.
+
+Cómo conseguir el APK sin instalar nada (GitHub Actions, gratis):
+1) Crea una cuenta en github.com y un repositorio nuevo (privado vale).
+2) Sube TODO el contenido de esta carpeta, incluida la carpeta oculta .github
+   (en la web: "Add file > Upload files" y arrastra las carpetas).
+3) Ve a la pestaña "Actions" > "Build APK" > "Run workflow". Tarda unos 3-5 minutos.
+4) Entra en la ejecución terminada y descarga "Tunes-APK" (un zip con app-debug.apk).
+5) Pásalo al móvil, ábrelo y acepta "Instalar apps de origen desconocido".
+
+Con Android Studio: abre esta carpeta y pulsa Run, o ejecuta "gradle assembleDebug".
+
+Qué hace la app: abre Tunes dentro de un WebView, sigue sonando con la pantalla
+bloqueada (servicio en primer plano con notificación) y el botón Atrás cierra
+el reproductor o los menús antes de enviar la app a segundo plano.
+Es un APK de depuración (firmado con la clave de pruebas): vale para uso personal.
+Para actualizar la app, cambia app/src/main/assets/index.html y vuelve a compilar.
